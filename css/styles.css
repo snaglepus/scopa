@@ -1,0 +1,582 @@
+/* Scopa Game Styles - Mobile First */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg-color: #1a472a;
+    --table-color: #2d5a3d;
+    --card-bg: #fff;
+    --card-border: #333;
+    --card-shadow: rgba(0, 0, 0, 0.3);
+    --text-light: #fff;
+    --text-dark: #333;
+    --accent: #ffd700;
+    --button-bg: #4a7c59;
+    --button-hover: #5d9e71;
+    /* Sprite sheet configuration */
+    --sprite-cols: 10;
+    --sprite-rows: 4;
+}
+
+html, body {
+    height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-light);
+    overflow: hidden;
+    touch-action: manipulation;
+}
+
+#game-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 8px;
+    gap: 8px;
+}
+
+/* Match Score Bar */
+#match-score-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.match-score-item {
+    font-weight: 500;
+}
+
+.match-score-item span {
+    font-weight: bold;
+    color: var(--accent);
+    font-size: 16px;
+}
+
+.match-target {
+    font-size: 12px;
+    opacity: 0.7;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Player Areas */
+#ai-area,
+#player-area {
+    flex-shrink: 0;
+}
+
+#ai-info,
+#player-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 8px;
+    font-size: 14px;
+}
+
+.player-label {
+    font-weight: bold;
+}
+
+/* Capture Piles */
+.capture-pile {
+    display: flex;
+    align-items: center;
+    position: relative;
+    height: 32px;
+    min-width: 60px;
+}
+
+.mini-card {
+    width: 24px;
+    height: 37px;
+    border: 1px solid var(--card-border);
+    border-radius: 3px;
+    position: absolute;
+    background-image: url('../images/Scopa Cards hi res.jpg');
+    background-size: calc(100% * var(--sprite-cols)) calc(100% * var(--sprite-rows));
+    background-position: calc(var(--sprite-col, 0) * 100% / (var(--sprite-cols) - 1))
+                         calc(var(--sprite-row, 0) * 100% / (var(--sprite-rows) - 1));
+    left: calc(var(--stack-index, 0) * 6px);
+    box-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.mini-card.face-down {
+    background-image: none;
+    background: linear-gradient(135deg, #2c3e50 25%, #34495e 25%, #34495e 50%, #2c3e50 50%, #2c3e50 75%, #34495e 75%);
+    background-size: 4px 4px;
+}
+
+.mini-card.scopa-card {
+    box-shadow: 0 0 4px 1px var(--accent);
+}
+
+.pile-count {
+    position: absolute;
+    right: 0;
+    font-size: 12px;
+    font-weight: bold;
+    opacity: 0.9;
+    background: rgba(0, 0, 0, 0.4);
+    padding: 2px 6px;
+    border-radius: 8px;
+}
+
+/* Hands */
+.hand {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 4px;
+    min-height: 90px;
+}
+
+/* Table Area */
+#table-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--table-color);
+    border-radius: 12px;
+    padding: 12px;
+    min-height: 150px;
+    position: relative;
+}
+
+#table-cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    max-width: 100%;
+}
+
+#deck-info {
+    position: absolute;
+    bottom: 8px;
+    right: 12px;
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+/* Cards */
+.card {
+    width: 56px;
+    height: 87px;
+    border: 2px solid var(--card-border);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    position: relative;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    /* Sprite sheet background */
+    background-image: url('../images/Scopa Cards hi res.jpg');
+    background-size: calc(100% * var(--sprite-cols)) calc(100% * var(--sprite-rows));
+    background-position: calc(var(--sprite-col, 0) * 100% / (var(--sprite-cols) - 1))
+                         calc(var(--sprite-row, 0) * 100% / (var(--sprite-rows) - 1));
+}
+
+.card:active {
+    transform: scale(0.95);
+}
+
+.card.selected {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 16px var(--card-shadow), 0 0 0 3px var(--accent);
+}
+
+.card.face-down {
+    background-image: none;
+    background-color: #2c3e50;
+    background: linear-gradient(135deg, #2c3e50 25%, #34495e 25%, #34495e 50%, #2c3e50 50%, #2c3e50 75%, #34495e 75%);
+    background-size: 8px 8px;
+    cursor: default;
+}
+
+/* Action Buttons */
+#action-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    padding: 8px;
+    min-height: 52px;
+}
+
+.action-btn {
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--button-bg);
+    color: var(--text-light);
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    min-width: 100px;
+}
+
+.action-btn:hover {
+    background-color: var(--button-hover);
+}
+
+.action-btn:active {
+    transform: scale(0.98);
+}
+
+.action-btn.hidden {
+    display: none;
+}
+
+/* Scopa Announcement */
+#scopa-announcement {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 48px;
+    font-weight: bold;
+    color: var(--accent);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    z-index: 100;
+    pointer-events: none;
+    opacity: 0;
+}
+
+#scopa-announcement.animate {
+    animation: scopaPop 1.5s ease-out forwards;
+}
+
+@keyframes scopaPop {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.5);
+    }
+    20% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.2);
+    }
+    40% {
+        transform: translate(-50%, -50%) scale(1);
+    }
+    80% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+/* Settebello announcement (7 of Denari - coins) */
+#scopa-announcement.settebello {
+    color: #DAA520;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7), 0 0 20px rgba(218, 165, 32, 0.5);
+}
+
+/* Overlays */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 200;
+}
+
+.overlay.hidden {
+    display: none;
+}
+
+.overlay-content {
+    background-color: var(--table-color);
+    padding: 32px;
+    border-radius: 16px;
+    text-align: center;
+    max-width: 90%;
+    max-height: 90%;
+    overflow-y: auto;
+}
+
+.overlay-content h1 {
+    font-size: 36px;
+    margin-bottom: 8px;
+    color: var(--accent);
+}
+
+.overlay-content h2 {
+    font-size: 28px;
+    margin-bottom: 16px;
+}
+
+.overlay-content p {
+    margin-bottom: 24px;
+    opacity: 0.9;
+}
+
+#start-game-btn,
+#new-game-btn,
+#new-match-btn,
+#next-round-btn {
+    padding: 16px 48px;
+    font-size: 20px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--accent);
+    color: var(--text-dark);
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    display: block;
+    width: 100%;
+    max-width: 250px;
+    margin: 8px auto;
+}
+
+#start-game-btn:hover,
+#new-game-btn:hover,
+#new-match-btn:hover,
+#next-round-btn:hover {
+    transform: scale(1.05);
+}
+
+#new-game-btn.secondary-btn {
+    background-color: transparent;
+    border: 2px solid var(--accent);
+    color: var(--accent);
+    padding: 12px 48px;
+    font-size: 16px;
+}
+
+#new-game-btn.secondary-btn:hover {
+    background-color: rgba(255, 215, 0, 0.1);
+    transform: scale(1.02);
+}
+
+/* Score Table */
+.score-table {
+    text-align: left;
+    margin: 24px 0;
+}
+
+.score-header,
+.score-row {
+    display: grid;
+    grid-template-columns: 1fr 60px 60px;
+    gap: 8px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.score-header {
+    font-weight: bold;
+    opacity: 0.8;
+}
+
+.score-row span:not(:first-child) {
+    text-align: center;
+}
+
+.score-row.total {
+    font-weight: bold;
+    font-size: 18px;
+    border-top: 2px solid var(--accent);
+    border-bottom: none;
+    margin-top: 8px;
+    padding-top: 12px;
+}
+
+/* Match Totals Display */
+.match-totals {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.match-totals h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+    opacity: 0.9;
+}
+
+.match-totals.final {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 16px;
+    border-radius: 8px;
+    margin-top: 24px;
+    border-top: none;
+}
+
+.match-score-display {
+    display: flex;
+    justify-content: space-around;
+    gap: 24px;
+}
+
+.match-score-label {
+    font-size: 18px;
+}
+
+.match-score-label strong {
+    font-size: 24px;
+    color: var(--accent);
+}
+
+.match-score-label.winner {
+    color: var(--accent);
+}
+
+.match-score-label.winner strong {
+    font-size: 28px;
+}
+
+.rounds-played {
+    margin-top: 12px;
+    font-size: 14px;
+    opacity: 0.7;
+}
+
+/* Secondary Button */
+.secondary-btn {
+    background-color: transparent;
+    border: 2px solid var(--accent);
+    color: var(--accent);
+    margin-top: 12px;
+}
+
+.secondary-btn:hover {
+    background-color: rgba(255, 215, 0, 0.1);
+}
+
+/* Utility */
+.hidden {
+    display: none !important;
+}
+
+/* Tablet and up */
+@media (min-width: 600px) {
+    #game-container {
+        padding: 16px;
+        gap: 12px;
+    }
+
+    #match-score-bar {
+        padding: 10px 24px;
+        font-size: 16px;
+    }
+
+    .match-score-item span {
+        font-size: 18px;
+    }
+
+    .match-target {
+        font-size: 13px;
+    }
+
+    .hand {
+        gap: 12px;
+        min-height: 110px;
+    }
+
+    .card {
+        width: 70px;
+        height: 109px;
+    }
+
+    #table-cards {
+        gap: 12px;
+    }
+
+    #ai-info,
+    #player-info {
+        font-size: 16px;
+        padding: 8px 16px;
+    }
+
+    .capture-pile {
+        height: 40px;
+        min-width: 80px;
+    }
+
+    .mini-card {
+        width: 30px;
+        height: 47px;
+        left: calc(var(--stack-index, 0) * 8px);
+    }
+
+    .pile-count {
+        font-size: 14px;
+    }
+}
+
+/* Desktop */
+@media (min-width: 900px) {
+    #game-container {
+        max-width: 800px;
+        padding: 24px;
+    }
+
+    .hand {
+        gap: 16px;
+        min-height: 130px;
+    }
+
+    .card {
+        width: 80px;
+        height: 124px;
+        border-radius: 8px;
+    }
+
+    .card:hover:not(.face-down):not(.selected) {
+        transform: translateY(-4px);
+        box-shadow: 0 6px 12px var(--card-shadow);
+    }
+
+    .card.selected:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 8px 16px var(--card-shadow), 0 0 0 3px var(--accent);
+    }
+
+    #table-area {
+        border-radius: 16px;
+        padding: 24px;
+    }
+
+    #scopa-announcement {
+        font-size: 64px;
+    }
+
+    .capture-pile {
+        height: 48px;
+        min-width: 100px;
+    }
+
+    .mini-card {
+        width: 36px;
+        height: 56px;
+        border-radius: 4px;
+        left: calc(var(--stack-index, 0) * 10px);
+    }
+
+    .pile-count {
+        font-size: 16px;
+        padding: 3px 8px;
+    }
+}

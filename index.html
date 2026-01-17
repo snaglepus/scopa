@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scopa</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Match Score Display -->
+        <div id="match-score-bar">
+            <span class="match-score-item">You: <span id="player-match-score">0</span></span>
+            <span class="match-target">First to 11</span>
+            <span class="match-score-item">Computer: <span id="ai-match-score">0</span></span>
+        </div>
+
+        <!-- AI Area -->
+        <div id="ai-area">
+            <div id="ai-info">
+                <span class="player-label">Computer</span>
+                <div id="ai-capture-pile" class="capture-pile"></div>
+            </div>
+            <div id="ai-hand" class="hand"></div>
+        </div>
+
+        <!-- Table Area -->
+        <div id="table-area">
+            <div id="table-cards"></div>
+            <div id="deck-info">
+                <span id="deck-count">40 cards</span>
+            </div>
+        </div>
+
+        <!-- Player Area -->
+        <div id="player-area">
+            <div id="player-hand" class="hand"></div>
+            <div id="player-info">
+                <span class="player-label">You</span>
+                <div id="player-capture-pile" class="capture-pile"></div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div id="action-buttons">
+            <button id="confirm-btn" class="action-btn hidden">Capture</button>
+            <button id="cancel-btn" class="action-btn hidden">Cancel</button>
+            <button id="no-capture-btn" class="action-btn hidden">No Capture</button>
+        </div>
+
+        <!-- Scopa Announcement -->
+        <div id="scopa-announcement" class="hidden">SCOPA!</div>
+
+        <!-- Round Over Overlay -->
+        <div id="round-over-overlay" class="overlay hidden">
+            <div class="overlay-content">
+                <h2>Round Complete</h2>
+                <div id="round-scores"></div>
+                <div id="match-scores"></div>
+                <button id="next-round-btn">Next Round</button>
+                <button id="new-game-btn" class="secondary-btn">New Match</button>
+            </div>
+        </div>
+
+        <!-- Match Over Overlay -->
+        <div id="match-over-overlay" class="overlay hidden">
+            <div class="overlay-content">
+                <h2 id="match-winner-text">Match Over</h2>
+                <div id="final-match-scores"></div>
+                <button id="new-match-btn">New Match</button>
+            </div>
+        </div>
+
+        <!-- Start Screen -->
+        <div id="start-overlay" class="overlay">
+            <div class="overlay-content">
+                <h1>Scopa</h1>
+                <p>The classic Italian card game</p>
+                <button id="start-game-btn">New Game</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
